@@ -9,356 +9,86 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="//code.tidio.co/sr1xugdiq7nf0hge3z5up7galbzlbmnm.js" async></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <style>
-        footer {
-            background-color: #1e324f;
-            /* Azul rey */
-            color: white;
-            padding: 20px;
-            text-align: center;
-            position: relative;
-        }
-
-        footer a {
-            color: #ffd700;
-            /* Amarillo dorado */
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        /* Popup Overlay */
-        .popup-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .popup-overlay.show {
-            display: flex;
-            opacity: 1;
-        }
-
-        /* Popup Content */
-        .popup-content {
-            background: white;
-            color: #000;
-            max-width: 800px;
-            width: 90%;
-            max-height: 80%;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            transform: translateY(-50px);
-            transition: transform 0.3s ease;
-        }
-
-        .popup-overlay.show .popup-content {
-            transform: translateY(0);
-        }
-
-        /* Popup Header */
-        .popup-header {
-            background: #f0f0f0;
-            padding: 15px 20px;
-            font-size: 1.5em;
-            font-weight: bold;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            border-bottom: 1px solid #ccc;
-        }
-
-        /* Popup Body */
-        .popup-body {
-            padding: 20px;
-            overflow-y: auto;
-            flex: 1;
-        }
-
-        /* Close Button at bottom */
-        .popup-close {
-            background: #28a745;
-            /* Verde estándar */
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            cursor: pointer;
-            border-radius: 5px;
-            font-weight: bold;
-            margin: 15px auto 20px auto;
-            display: block;
-        }
-
-        .popup-close:hover {
-            background: #218838;
-        }
-
-        /* Scrollbar styling (opcional) */
-        .popup-body::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .popup-body::-webkit-scrollbar-thumb {
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 4px;
-        }
-    </style>
+    <link rel="stylesheet" href="css/index.css" />
+    <script src="js/index.js" defer></script>
+    <script src="https://code.tidio.co/sr1xugdiq7nf0hge3z5up7galbzlbmnm.js" async></script>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
 </head>
-<body class="font-[Inter] bg-gray-50 text-gray-800">
 
-    <header
-        class="bg-white fixed top-0 left-0 w-full md:top-6 md:left-1/2 md:transform md:-translate-x-1/2 md:rounded-full shadow-lg max-w-7xl md:w-[95vw] z-50 transition-all">
-        <div class="flex justify-between items-center py-4 px-6">
-            <div class="flex items-center gap-4">
-                <img src="https://i.ibb.co/1tdsFNgW/logo-Crist.png" class="w-13 h-12 object-contain" alt="logo-Company">
-                <h1 class="text-2xl font-bold text-[#4aad00] uppercase">Master Clean S.A.S</h1>
-            </div>
+<body class="bg-gray-50 text-gray-800">
 
-            <nav class="hidden md:flex gap-6 text-right items-center">
-                <a href="#hero"
-                    class="relative uppercase hover:after:w-full after:transition-all after:duration-700 after:w-0 after:h-[2px] after:bg-[#4aad00] after:absolute after:-bottom-1 after:left-0">Inicio</a>
-                <a href="#planes"
-                    class="relative uppercase hover:after:w-full after:transition-all after:duration-700 ease-in after:w-0 after:h-[2px] after:bg-[#4aad00] after:absolute after:-bottom-1 after:left-0">Planes</a>
-                <a href="#nosotros"
-                    class="relative uppercase hover:after:w-full after:transition-all after:duration-700 ease-in after:w-0 after:h-[2px] after:bg-[#4aad00] after:absolute after:-bottom-1 after:left-0">Nosotros</a>
-                <button onclick="toggleCart()" class="relative ml-4">
+    <header id="siteHeader"
+        class="site-header fixed top-0 left-0 w-full z-50 bg-white shadow-lg md:top-6 md:left-1/2 md:-translate-x-1/2 md:w-[95vw] md:max-w-7xl md:rounded-full">
+        <div class="flex justify-between items-center py-3 md:py-4 px-4 md:px-6">
+            <a href="#hero" class="flex items-center gap-3 md:gap-4">
+                <img src="assets/logo.svg" class="h-10 md:h-12 w-auto object-contain"
+                    alt="Logo Master Clean">
+                <span class="text-base sm:text-xl md:text-2xl font-bold text-[#4aad00] uppercase">Master Clean S.A.S</span>
+            </a>
+
+            <nav class="hidden md:flex gap-6 items-center" aria-label="Principal">
+                <a href="#hero" class="nav-link">Inicio</a>
+                <a href="#planes" class="nav-link">Planes</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <button type="button" data-open="cartModal" class="cart-btn" aria-label="Abrir carrito">
                     <i class="fas fa-shopping-cart text-2xl text-[#4aad00]"></i>
-                    <span id="cartQty"
-                        class="absolute -top-2 -right-3 bg-[#4aad00] text-white rounded-full px-2 text-xs font-bold">0</span>
+                    <span class="badge" data-cart-qty>0</span>
                 </button>
             </nav>
 
-            <!-- Botón hamburguesa móvil -->
-            <button id="menuToggle" class="md:hidden">
-                <svg class="w-8 h-8 text-[#4aad00]" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                    <line x1="3" y1="12" x2="21" y2="12" />
-                    <line x1="3" y1="6" x2="21" y2="6" />
-                    <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
+            <button type="button" id="menuToggle" class="burger md:hidden" aria-label="Abrir menú"
+                aria-expanded="false" aria-controls="mobileMenu">
+                <span></span><span></span><span></span>
             </button>
         </div>
 
-        <!-- Menú móvil -->
-        <div id="mobileMenu"
-            class="hidden bg-white text-[#4aad00] rounded-b-md py-4 text-base uppercase font-semibold flex flex-col w-full max-w-7xl mx-auto md:hidden shadow-lg border-t border-[#4aad00]">
-            <a href="#hero" onclick="closeMobileMenu()"
-                class="block px-6 py-3 border-b border-gray-200 hover:bg-[#e6ffe6]">Inicio</a>
-            <a href="#planes" onclick="closeMobileMenu()"
-                class="block px-6 py-3 border-b border-gray-200 hover:bg-[#e6ffe6]">Planes</a>
-            <a href="#nosotros" onclick="closeMobileMenu()"
-                class="block px-6 py-3 border-b border-gray-200 hover:bg-[#e6ffe6]">Nosotros</a>
-            <button onclick="toggleCart(); closeMobileMenu()"
-                class="flex items-center gap-2 px-6 py-3 border-b border-gray-200 hover:bg-[#e6ffe6]">
-                <i class="fas fa-shopping-cart text-2xl"></i>
-                <span id="cartQtyMobile" class="text-base font-bold">0</span>
-            </button>
+        <div id="mobileMenu" class="mobile-menu md:hidden">
+            <div>
+                <a href="#hero" class="mobile-link">Inicio</a>
+                <a href="#planes" class="mobile-link">Planes</a>
+                <a href="#nosotros" class="mobile-link">Nosotros</a>
+                <button type="button" data-open="cartModal" class="mobile-link">
+                    <i class="fas fa-shopping-cart mr-2"></i>Carrito
+                    <span class="badge badge--inline" data-cart-qty>0</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- POPUP Carrito Mejorado Responsive -->
-    <div id="cartModal"
-        class="fixed inset-0 bg-black bg-opacity-50 flex items-start justify-end pt-20 z-50 hidden transition-all">
-        <div class="bg-white w-full max-w-sm h-fit md:h-auto rounded-xl shadow-lg p-4 md:p-6 mr-0 md:mr-8 flex flex-col
-      max-h-[90vh] overflow-y-auto">
-            <h2 class="font-bold text-lg mb-4 text-[#4aad00] flex items-center">
-                <i class="fas fa-shopping-cart mr-2"></i> Carrito
-            </h2>
-            <form id="cartForm">
-                <ul id="cartList" class="mb-4 text-black list-none"></ul>
-            </form>
-            <div class="flex justify-between items-center font-bold mb-4">
-                <span>Total:</span>
-                <span id="cartTotal" class="text-[#4aad00] text-lg"></span>
+    <main>
+        <section id="hero" class="hero">
+            <button type="button" id="prevSlide" class="hero-arrow hero-arrow--prev" aria-label="Anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="hero-text hero-fade">
+                <h2 id="heroTitle" class="text-3xl md:text-5xl font-extrabold mb-2 text-[#93c90f]"></h2>
+                <h3 id="heroSubtitle" class="text-xl md:text-3xl font-semibold mb-4 text-[#1e324f]"></h3>
+                <p id="heroText" class="text-base md:text-lg font-semibold text-black"></p>
             </div>
-            <div class="flex flex-col md:flex-row gap-3 w-full mt-auto">
-                <button type="button" onclick="removeSelected()"
-                    class="bg-red-600 text-white px-4 py-2 rounded-full font-bold hover:bg-red-700 transition-all w-full md:w-auto">
-                    Eliminar
-                </button>
-                <button type="button" onclick="comprarSeleccionados()"
-                    class="bg-[#4aad00] text-white px-4 py-2 rounded-full font-bold hover:bg-[#347200] transition-all w-full md:w-auto">
-                    Comprar
-                </button>
-                <button type="button" onclick="toggleCart()"
-                    class="bg-gray-200 px-4 py-2 rounded-full font-bold hover:bg-gray-300 transition-all w-full md:w-auto">
-                    Cerrar
-                </button>
+
+            <div class="hero-circles">
+                <img id="circleImg1" src="" alt="Servicio de limpieza 1" />
+                <img id="circleImg2" src="" alt="Servicio de limpieza 2" />
+                <img id="circleImg3" src="" alt="Servicio de limpieza 3" />
             </div>
-        </div>
-    </div>
 
+            <button type="button" id="nextSlide" class="hero-arrow hero-arrow--next" aria-label="Siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </section>
 
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const mobileMenu = document.getElementById('mobileMenu');
+        <section id="planes" class="py-16 bg-[#1e324f]">
+            <h2 class="text-3xl font-bold text-center mb-10 text-white px-4">Planes de Servicio</h2>
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
 
-        menuToggle.addEventListener('click', () => {
-            if (mobileMenu.classList.contains('hidden')) {
-                mobileMenu.classList.remove('hidden');
-            } else {
-                mobileMenu.classList.add('hidden');
-            }
-        });
-
-        function closeMobileMenu() {
-            mobileMenu.classList.add('hidden');
-        }
-
-        function actualizarCantidadCarritoMobile(cantidad) {
-            document.getElementById('cartQty').innerText = cantidad;
-            document.getElementById('cartQtyMobile').innerText = cantidad;
-        }
-    </script>
-
-
-    <!-- HERO SLIDER -->
-    <section id="hero" class="relative w-full bg-white flex items-center h-[90vh] overflow-x-hidden">
-        <!-- Flecha Izquierda -->
-        <button id="prevSlide"
-            class="absolute left-8 top-1/2 -translate-y-1/2 text-[#93c90f] text-3xl z-10 hover:scale-110 transition">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-
-        <!-- Texto principal centrado respecto a la columna -->
-        <div class="flex-1 flex flex-col items-center justify-center px-4 md:px-16">
-            <h2 id="heroTitle" class="text-4xl md:text-5xl font-extrabold mb-2 text-[#93c90f] text-center"></h2>
-            <h3 id="heroSubtitle" class="text-2xl md:text-3xl font-semibold mb-4 text-[#1e324f] text-center"></h3>
-            <p id="heroText" class="text-lg font-semibold text-black mb-4 text-center"></p>
-        </div>
-
-        <!-- Imágenes circulares superpuestas a la derecha -->
-        <div class="flex-1 flex justify-center items-center">
-            <div class="relative w-[410px] h-[410px]">
-                <img id="circleImg1" src=""
-                    class="absolute w-[220px] h-[220px] rounded-full ring-4 ring-white top-0 right-5 object-cover shadow-lg z-10 transition-all duration-700" />
-                <img id="circleImg2" src=""
-                    class="absolute w-[180px] h-[180px] rounded-full ring-4 ring-white bottom-8 left-0 object-cover shadow-lg z-20 transition-all duration-700" />
-                <img id="circleImg3" src=""
-                    class="absolute w-[240px] h-[240px] rounded-full ring-4 ring-white bottom-0 right-0 object-cover shadow-lg z-0 transition-all duration-700" />
-            </div>
-        </div>
-
-        <!-- Flecha Derecha -->
-        <button id="nextSlide"
-            class="absolute right-8 top-1/2 -translate-y-1/2 text-[#93c90f] text-3xl z-10 hover:scale-110 transition">
-            <i class="fas fa-chevron-right"></i>
-        </button>
-    </section>
-
-    <script>
-        const slides = [
-            {
-                title: "Haz crecer tus sueños con espacios impecables",
-                subtitle: "Confía en nosotros para cuidar cada detalle de tus lugares de trabajo",
-                text: "Generamos ambientes limpios y agradables que inspiran creatividad y mejoran tu desempeño.",
-                images: [
-                    "https://images.pexels.com/photos/9462626/pexels-photo-9462626.jpeg",
-                    "https://images.pexels.com/photos/9462614/pexels-photo-9462614.jpeg",
-                    "https://images.pexels.com/photos/9462737/pexels-photo-9462737.jpeg"
-                ]
-            },
-            {
-                title: "Calidad Garantizada para tu espacio",
-                subtitle: "Profesionales dedicados a tu bienestar",
-                text: "Ofrecemos soluciones de limpieza adaptadas a tus necesidades y a tu hogar.",
-                images: [
-                    "https://images.pexels.com/photos/9462206/pexels-photo-9462206.jpeg",
-                    "https://images.pexels.com/photos/9462665/pexels-photo-9462665.jpeg",
-                    "https://images.pexels.com/photos/9462192/pexels-photo-9462192.jpeg"
-                ]
-            },
-            {
-                title: "Ambientes seguros y agradables",
-                subtitle: "Nos adaptamos a tus necesidades",
-                text: "Cuidamos cada detalle para brindar bienestar y confianza.",
-                images: [
-                    "https://images.pexels.com/photos/9462614/pexels-photo-9462614.jpeg",
-                    "https://images.pexels.com/photos/6466489/pexels-photo-6466489.jpeg",
-                    "https://images.pexels.com/photos/6466478/pexels-photo-6466478.jpeg"
-                ]
-            }
-        ];
-
-        let currentIndex = 0;
-        let intervalId;
-
-        function showSlide(idx) {
-            const slide = slides[idx];
-            document.getElementById('heroTitle').textContent = slide.title;
-            document.getElementById('heroSubtitle').textContent = slide.subtitle;
-            document.getElementById('heroText').textContent = slide.text;
-            document.getElementById('circleImg1').src = slide.images[0];
-            document.getElementById('circleImg2').src = slide.images[1];
-            document.getElementById('circleImg3').src = slide.images[2];
-        }
-
-        function startInterval() {
-            stopInterval();
-            intervalId = setInterval(() => {
-                currentIndex = (currentIndex + 1) % slides.length;
-                showSlide(currentIndex);
-            }, 5000);
-        }
-
-        function stopInterval() {
-            if (intervalId) {
-                clearInterval(intervalId);
-                intervalId = null;
-            }
-        }
-
-        document.getElementById('nextSlide').onclick = function () {
-            currentIndex = (currentIndex + 1) % slides.length;
-            showSlide(currentIndex);
-            startInterval();
-        };
-
-        document.getElementById('prevSlide').onclick = function () {
-            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-            showSlide(currentIndex);
-            startInterval();
-        };
-
-        document.getElementById('hero').addEventListener('mouseenter', () => {
-            stopInterval();
-        });
-
-        document.getElementById('hero').addEventListener('mouseleave', () => {
-            startInterval();
-        });
-
-        showSlide(0);
-        startInterval();
-    </script>
-
-    <!-- PLANES DE SERVICIO -->
-    <section id="planes" class="py-16 bg-[#1e324f]">
-        <h2 class="text-3xl font-bold text-center mb-10 text-[#FFFFFF]">Planes de Servicio</h2>
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
-
-            <div
-                class="bg-white rounded-3xl shadow-lg overflow-hidden p-6 flex flex-col items-center min-h-[500px] border-2 border-transparent transition-all duration-500 hover:border-[#4aad00]">
-                <h3 class="text-xl font-semibold text-center mb-2">PAQUETE BÁSICO POR SOLO $90.000 PESOS</h3>
-                <p class="text-center mb-4">Limpieza general de áreas comunes, pisos, baños y cocina (4 horas de
-                    servicio)</p>
-                <div>
+                <article class="plan-card">
+                    <h3 class="text-xl font-semibold text-center mb-2">PAQUETE BÁSICO POR SOLO $90.000 PESOS</h3>
+                    <p class="text-center mb-4">Limpieza general de áreas comunes, pisos, baños y cocina (4 horas de servicio)</p>
                     <h4 class="text-lg font-semibold text-center mb-2">Servicios de limpieza:</h4>
-                    <ul class="text-black list-disc ml-6 space-y-1">
+                    <ul class="list-disc ml-6 space-y-1 text-black">
                         <li>Barrido y trapeado de pisos.</li>
                         <li>Limpieza de cocina.</li>
                         <li>Limpieza de baños.</li>
@@ -366,942 +96,380 @@
                         <li>Recolección y depósito de basura.</li>
                         <li>Aromatización de tu hogar con fragancias suaves y duraderas.</li>
                     </ul>
-                </div>
-                <div class="flex flex-col md:flex-row gap-3 mt-6 w-full items-center justify-center md:justify-start">
-                    <button onclick="openModal()"
-                        class="bg-[#4aad00] text-white rounded-full py-2 px-6 font-semibold shadow hover:bg-[#347200] transition-all w-full md:w-auto">
-                        Condiciones
-                    </button>
-                    <button onclick="addToCart('Paquete Básico')"
-                        class="bg-gray-200 rounded-full py-2 px-2 font-semibold shadow hover:bg-gray-300 transition-all w-full md:w-auto">
-                        Agregar al carrito
-                    </button>
-                </div>
-                <p class="text-xs text-center italic mt-4 text-black">
-                    Agenda nuestro servicio a través de la página web
-                    <a href="https://www.masterclean.com.co" class="underline text-blue-700">www.masterclean.com.co</a>
-                    plan básico aplica para hogares de hasta 60 m2
-                </p>
-            </div>
+                    <div class="plan-actions">
+                        <button type="button" data-open="modalCondiciones" class="btn btn-primary">Condiciones</button>
+                        <button type="button" data-add="Paquete Básico" class="btn btn-light">Agregar al carrito</button>
+                    </div>
+                    <p class="plan-note">
+                        Agenda nuestro servicio a través de la página web
+                        <a href="https://www.masterclean.com.co" class="underline text-blue-700">www.masterclean.com.co</a>.
+                        Este plan aplica para hogares de hasta 60 m².
+                    </p>
+                </article>
 
-            <!-- Card Plus -->
-            <div
-                class="bg-white rounded-3xl shadow-lg overflow-hidden p-6 flex flex-col items-center min-h-[500px] border-2 border-transparent transition-all duration-500 hover:border-[#4aad00]">
-                <h3 class="text-xl font-semibold text-center mb-2">PAQUETE PLUS+ POR SOLO $150.000 PESOS</h3>
-                <p class="text-center mb-4">Incluye los servicios del paquete básico más limpieza profunda.</p>
-                <div>
+                <article class="plan-card">
+                    <h3 class="text-xl font-semibold text-center mb-2">PAQUETE PLUS+ POR SOLO $150.000 PESOS</h3>
+                    <p class="text-center mb-4">Incluye los servicios del paquete básico más limpieza profunda.</p>
                     <h4 class="text-lg font-semibold text-center mb-2">Servicios:</h4>
-                    <ul class="text-black list-disc ml-6 space-y-1">
+                    <ul class="list-disc ml-6 space-y-1 text-black">
                         <li>Todo el paquete básico.</li>
                         <li>Cambio de sábanas y fundas en áreas de descanso.</li>
                         <li>Limpieza de puertas y marcos.</li>
                         <li>Limpieza de ventanas y espejos.</li>
                         <li>Limpieza de electrodomésticos (nevera, microondas).</li>
-                        <li>Aromatización adicional en áreas específicas para mayor duración de la fragancia en tu
-                            hogar.</li>
+                        <li>Aromatización adicional en áreas específicas para mayor duración de la fragancia en tu hogar.</li>
                     </ul>
-                </div>
-                <div class="flex flex-col md:flex-row gap-3 mt-6 w-full items-center justify-center md:justify-start">
-                    <button onclick="openModal()"
-                        class="bg-[#4aad00] text-white rounded-full py-2 px-6 font-semibold shadow hover:bg-[#347200] transition-all w-full md:w-auto">
-                        Condiciones
-                    </button>
-                    <button onclick="addToCart('Paquete Plus+')"
-                        class="bg-gray-200 rounded-full py-2 px-2 font-semibold shadow hover:bg-gray-300 transition-all w-full md:w-auto">
-                        Agregar al carrito
-                    </button>
-                </div>
-                <p class="text-xs text-center italic mt-4 text-black">
-                    Agenda nuestro servicio a través de la página web
-                    <a href="https://www.masterclean.com.co" class="underline text-blue-700">www.masterclean.com.co</a>
-                    plan básico aplica para hogares de hasta 90 m2
-                </p>
-            </div>
+                    <div class="plan-actions">
+                        <button type="button" data-open="modalCondiciones" class="btn btn-primary">Condiciones</button>
+                        <button type="button" data-add="Paquete Plus+" class="btn btn-light">Agregar al carrito</button>
+                    </div>
+                    <p class="plan-note">
+                        Agenda nuestro servicio a través de la página web
+                        <a href="https://www.masterclean.com.co" class="underline text-blue-700">www.masterclean.com.co</a>.
+                        Este plan aplica para hogares de hasta 90 m².
+                    </p>
+                </article>
 
-            <!-- Card Gold -->
-            <div
-                class="bg-white rounded-3xl shadow-lg overflow-hidden p-6 flex flex-col items-center min-h-[500px] border-2 border-transparent transition-all duration-500 hover:border-[#4aad00]">
-                <h3 class="text-xl font-semibold text-center mb-2">PAQUETE GOLD POR SOLO $200.000</h3>
-                <p class="text-center mb-4">Limpieza completa, detallada y profunda. Incluye todos los servicios del
-                    paquete plus+</p>
-                <div>
+                <article class="plan-card">
+                    <h3 class="text-xl font-semibold text-center mb-2">PAQUETE GOLD POR SOLO $200.000</h3>
+                    <p class="text-center mb-4">Limpieza completa, detallada y profunda. Incluye todos los servicios del paquete plus+</p>
                     <h4 class="text-lg font-semibold text-center mb-2">Servicios:</h4>
-                    <ul class="text-black list-disc ml-6 space-y-1">
+                    <ul class="list-disc ml-6 space-y-1 text-black">
                         <li>Todo el paquete plus+.</li>
                         <li>Limpieza de tapetes y cortinas.</li>
                         <li>Limpieza de esquinas y guarda escobas.</li>
                         <li>Limpieza y desinfección de áreas sensibles.</li>
                         <li>Aromatización en todo tu hogar con fragancias premium.</li>
                     </ul>
-                </div>
-                <div class="flex flex-col md:flex-row gap-3 mt-6 w-full items-center justify-center md:justify-start">
-                    <button onclick="openModal()"
-                        class="bg-[#4aad00] text-white rounded-full py-2 px-6 font-semibold shadow hover:bg-[#347200] transition-all w-full md:w-auto">
-                        Condiciones
-                    </button>
-                    <button onclick="addToCart('Paquete Gold')"
-                        class="bg-gray-200 rounded-full py-2 px-2 font-semibold shadow hover:bg-gray-300 transition-all w-full md:w-auto">
-                        Agregar al carrito
-                    </button>
-                </div>
-                <p class="text-xs text-center italic mt-4 text-black">
-                    Agenda nuestro servicio a través de la página web
-                    <a href="https://www.masterclean.com.co" class="underline text-blue-700">www.masterclean.com.co</a>
-                    plan básico aplica para hogares de hasta 130 m2
-                </p>
+                    <div class="plan-actions">
+                        <button type="button" data-open="modalCondiciones" class="btn btn-primary">Condiciones</button>
+                        <button type="button" data-add="Paquete Gold" class="btn btn-light">Agregar al carrito</button>
+                    </div>
+                    <p class="plan-note">
+                        Agenda nuestro servicio a través de la página web
+                        <a href="https://www.masterclean.com.co" class="underline text-blue-700">www.masterclean.com.co</a>.
+                        Este plan aplica para hogares de hasta 130 m².
+                    </p>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-
-    <!-- MODAL CONDICIONES -->
-    <div id="modalCondiciones"
-        class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-xl w-[95%] max-w-2xl shadow-xl p-6 relative">
-            <h2 class="text-lg font-bold mb-4 text-[#4aad00]">CONDICIONES PARA LA SOLICITUD DEL SERVICIO</h2>
-            <ul class="list-disc space-y-2 ml-5 text-gray-700 text-base">
-                <li>Programar 1 día antes a través de nuestra página web <a class="underline text-blue-700"
-                        href="http://www.masterclean.com/">www.masterclean.com</a></li>
-                <li>Alistar los elementos de aseo con los que se prestará el servicio de limpieza</li>
-                <li>El profesional llegará en el rango de horario seleccionado, si por algún motivo la persona no se
-                    encuentra en el domicilio el servicio se reprograma y tendrá un recargo adicional de $7.000 pesos.
-                </li>
-                <li>Si por alguna situación no puedes atender al personal de limpieza, notificar dos horas antes de la
-                    hora programada para el servicio</li>
-                <li>El servicio de limpieza se prestará solo en en lugar o domicilio que indicó</li>
-                <li>Antes de despedir al personal de limpieza verificar si estás conforme con el trabajo realizado</li>
-                <li>Solo se realizarán las actividades mencionadas en el paquete de servicio y limpieza que se contrató
-                </li>
-            </ul>
-            <div class="mt-5 mb-2 text-base text-gray-900">
-                <strong>¿Qué ofrece nuestro servicio y qué lo hace atractivo?</strong>
-                <br>
-                SERVICIO:<br>
-                Nuestro servicio cuenta con técnicas de limpieza eficientes y ofrecemos servicios con precios asequibles
-                para la limpieza del hogar, algo que nos destaca es que no manejamos las horas establecidas para los
-                servicios que brindamos.
-            </div>
-            <div class="mb-3 text-base text-gray-900">
-                <strong>¿Dónde vende su producto y cómo lo distribuye?</strong>
-                <br>
-                Nuestro servicio se promociona a través de las plataformas digitales y en nuestra página web en donde
-                podrán encontrar información de los servicios que brindamos y programarlos 1 día hábil de anticipación
-                <br>
-                <strong>Ubicación:</strong> Bogotá
-            </div>
-            <div class="flex justify-end">
-                <button onclick="closeModal()"
-                    class="bg-[#4aad00] mt-2 text-white rounded-full py-2 px-10 font-bold shadow hover:bg-[#347200] transition-all">Aceptar</button>
-            </div>
-            <button onclick="closeModal()"
-                class="absolute top-2 right-2 text-gray-500 text-xl hover:text-black transition">&times;</button>
-        </div>
-    </div>
-
-    <script>
-        function openModal() {
-            document.getElementById("modalCondiciones").classList.remove("hidden");
-            document.body.style.overflow = 'hidden';
-        }
-        function closeModal() {
-            document.getElementById("modalCondiciones").classList.add("hidden");
-            document.body.style.overflow = '';
-        }
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") closeModal();
-        });
-        document.getElementById("modalCondiciones").addEventListener("click", function (e) {
-            if (e.target === this) closeModal();
-        });
-
-        const cart = [];
-        function addToCart(plan) {
-            cart.push(plan);
-            document.getElementById("cartQty").innerText = cart.length;
-            updateCartModal();
-        }
-        function updateCartModal() {
-            const cartList = document.getElementById("cartList");
-            if (cart.length === 0) {
-                cartList.innerHTML = '<li>El carrito está vacío.</li>';
-            } else {
-                cartList.innerHTML = "";
-                cart.forEach((item, i) => {
-                    const li = document.createElement("li");
-                    li.textContent = item;
-                    cartList.appendChild(li);
-                });
-            }
-        }
-        function toggleCart() {
-            const cartModal = document.getElementById("cartModal");
-            cartModal.classList.toggle("hidden");
-            if (!cartModal.classList.contains("hidden")) {
-                document.body.style.overflow = 'hidden';
-                updateCartModal();
-            } else {
-                document.body.style.overflow = '';
-            }
-        }
-    </script>
-
-    <!-- MODAL POPUP (solo uno en todo el HTML) -->
-    <div id="modalCondiciones"
-        class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-xl w-[95%] max-w-2xl shadow-xl p-6 relative">
-            <h2 class="text-lg font-bold mb-4 text-[#4aad00]">CONDICIONES PARA LA SOLICITUD DEL SERVICIO</h2>
-            <ul class="list-disc space-y-2 ml-5 text-gray-700 text-base">
-                <li>Programar 1 día antes a través de nuestra página web <a class="underline text-blue-700"
-                        href="http://www.masterclean.com/">www.masterclean.com</a></li>
-                <li>Alistar los elementos de aseo con los que se prestará el servicio de limpieza</li>
-                <li>El profesional llegará en el rango de horario seleccionado, si por algún motivo la persona no se
-                    encuentra en el domicilio el servicio se reprograma y tendrá un recargo adicional de $7.000 pesos.
-                </li>
-                <li>Si por alguna situación no puedes atender al personal de limpieza, notificar dos horas antes de la
-                    hora programada para el servicio</li>
-                <li>El servicio de limpieza se prestará solo en en lugar o domicilio que indicó</li>
-                <li>Antes de despedir al personal de limpieza verificar si estás conforme con el trabajo realizado</li>
-                <li>Solo se realizarán las actividades mencionadas en el paquete de servicio y limpieza que se contrató
-                </li>
-            </ul>
-            <div class="mt-5 mb-2 text-base text-gray-900">
-                <strong>¿Qué ofrece nuestro servicio y qué lo hace atractivo?</strong>
-                <br>
-                SERVICIO:<br>
-                Nuestro servicio cuenta con técnicas de limpieza eficientes y ofrecemos servicios con precios asequibles
-                para la limpieza del hogar, algo que nos destaca es que no manejamos las horas establecidas para los
-                servicios que brindamos.
-            </div>
-            <div class="mb-3 text-base text-gray-900">
-                <strong>¿Dónde vende su producto y cómo lo distribuye?</strong>
-                <br>
-                Nuestro servicio se promociona a través de las plataformas digitales y en nuestra página web en donde
-                podrán encontrar información de los servicios que brindamos y programarlos 1 día hábil de anticipación
-                <br>
-                <strong>Ubicación:</strong> Bogotá
-            </div>
-            <div class="flex justify-end">
-                <button onclick="closeModal()"
-                    class="bg-[#4aad00] mt-2 text-white rounded-full py-2 px-10 font-bold shadow hover:bg-[#347200] transition-all">Aceptar</button>
-            </div>
-            <button onclick="closeModal()"
-                class="absolute top-2 right-2 text-gray-500 text-xl hover:text-black transition">&times;</button>
-        </div>
-    </div>
-
-    <script>
-        function openModal() {
-            document.getElementById("modalCondiciones").classList.remove("hidden");
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            document.getElementById("modalCondiciones").classList.add("hidden");
-            document.body.style.overflow = '';
-        }
-
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") closeModal();
-        });
-
-        document.getElementById("modalCondiciones").addEventListener("click", function (e) {
-            if (e.target === this) closeModal();
-        });
-
-        const productos = {
-            "Paquete Básico": {
-                precio: 90000,
-                descripcion: "Limpieza general de áreas comunes, pisos, baños y cocina (4 horas de servicio)"
-            },
-            "Paquete Plus+": {
-                precio: 150000,
-                descripcion: "Incluye los servicios del paquete básico más limpieza profunda"
-            },
-            "Paquete Gold": {
-                precio: 200000,
-                descripcion: "Limpieza completa, detallada y profunda. Incluye todos los servicios del paquete plus+"
-            }
-        };
-
-        function addToCart(plan) {
-            cart.push(plan);
-            actualizarCantidadCarrito();
-            updateCartModal();
-        }
-
-        function actualizarCantidadCarrito() {
-            document.getElementById("cartQty").innerText = cart.length;
-        }
-
-        function updateCartModal() {
-            const cartList = document.getElementById("cartList");
-            cartList.innerHTML = "";
-            let totalSeleccionados = 0;
-            let nSeleccionados = 0;
-            let total = 0;
-            cart.forEach((item, idx) => {
-                total += productos[item].precio;
-                const li = document.createElement("li");
-                li.className = "flex items-start gap-2 border-b py-2";
-                const check = document.createElement("input");
-                check.type = "checkbox";
-                check.name = "selectedCart";
-                check.value = idx;
-                check.className = "mt-1";
-                li.appendChild(check);
-                const info = document.createElement("div");
-                info.className = "flex-1";
-                info.innerHTML = `<span class="font-semibold">${item}</span>
-      <div class="text-xs text-gray-600">${productos[item].descripcion}</div>
-      <div class="text-[#4aad00] font-bold">$${productos[item].precio.toLocaleString("es-CO")}</div>`;
-                li.appendChild(info);
-                cartList.appendChild(li);
-            });
-            document.getElementById("cartTotal").innerText = "$" + total.toLocaleString("es-CO");
-        }
-
-        function removeSelected() {
-            const selected = Array.from(document.querySelectorAll("[name='selectedCart']:checked"))
-                .map(el => parseInt(el.value));
-            selected.sort((a, b) => b - a).forEach(i => cart.splice(i, 1));
-            actualizarCantidadCarrito();
-            updateCartModal();
-        }
-
-        function comprarSeleccionados() {
-            const selected = Array.from(document.querySelectorAll("[name='selectedCart']:checked"))
-                .map(el => parseInt(el.value));
-            if (selected.length === 0) {
-                alert("Por favor selecciona al menos un producto para comprar.");
-                return;
-            }
-            let productosComprados = selected.map(i => cart[i]);
-            let total = productosComprados.reduce((sum, item) => sum + productos[item].precio, 0);
-
-            document.getElementById('payModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-
-
-            // Opcional: si quieres pasar info del total al popup, puedes ponerlo en un span o variable global.
-            // Por ejemplo:
-            // document.getElementById('totalPago').textContent = "$" + total.toLocaleString("es-CO");
-
-            // Solo después del pago exitoso eliminamos los productos (modifica el handler de "Pagar" en el popup para vaciar el carrito si el pago fue ok)
-        }
-
-
-        function toggleCart() {
-            const cartModal = document.getElementById("cartModal");
-            cartModal.classList.toggle("hidden");
-            if (!cartModal.classList.contains("hidden")) {
-                document.body.style.overflow = 'hidden';
-                updateCartModal();
-            } else {
-                document.body.style.overflow = '';
-            }
-        }
-
-        function openModal() {
-            document.getElementById("modalCondiciones").classList.remove("hidden");
-            document.body.style.overflow = 'hidden';
-        }
-        function closeModal() {
-            document.getElementById("modalCondiciones").classList.add("hidden");
-            document.body.style.overflow = '';
-        }
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") closeModal();
-        });
-        document.getElementById("modalCondiciones").addEventListener("click", function (e) {
-            if (e.target === this) closeModal();
-        });
-    </script>
-
-    <!-- NOSOTROS -->
-    <section id="nosotros" class="py-16 bg-white max-w-7xl mx-auto px-6 md:px-16">
-        <h2 class="text-3xl font-bold text-center mb-8 text-[#4aad00]">Nosotros</h2>
-        <div class="space-y-8 text-gray-700">
-            <div>
-                <h3 class="text-2xl font-semibold mb-2 text-[#4aad00]">Misión</h3>
-                <p>Proporcionar servicios de aseo y limpieza de alta calidad, respetables y confiables enfocados en
-                    construir hogares más seguros y agradables para nuestros clientes. Nuestro compromiso es ofrecer
-                    servicios eficientes de manera personalizada garantizando la satisfacción y tranquilidad en cada uno
-                    de los hogares a los que brindamos nuestros servicios.</p>
-            </div>
-            <div>
-                <h3 class="text-2xl font-semibold mb-2 text-[#4aad00]">Visión</h3>
-                <p>Ser la opción número uno en los hogares en servicios de aseo y limpieza, destacándose por nuestra
-                    puntualidad y compromiso. Inspirandonos en mejorar la calidad de vida de nuestros clientes a través
-                    de un trabajo respetuoso, responsable y profesional, consolidandonos como la marca líder en
-                    servicios de aseo y limpieza promoviendo hogares más seguros.</p>
-            </div>
-            <div>
-                <h3 class="text-2xl font-semibold mb-2 text-[#4aad00]">Nuestra escencia</h3>
-                <p>
-                    En Master Clean armonizamos tu hogar en un espacio seguro, sano y acogedor para tu familia,
-                    ofreciendo servicios con altos estándares de calidad y eficiencia con personal altamente calificado
-                    en técnicas innovadoras y seguras para la limpieza de tu hogar. Nuestro compromiso es garantizar la
-                    satisfacción de cada uno de nuestros clientes a través de resultados impecables que cumplan
-                    totalmente tus necesidades brindando una atención personalizada garantizando satisfacción y
-                    tranquilidad en tu hogar.
-                </p>
-            </div>
-        </div>
-    </section>
-
-
-    <section id="experiencias" class="max-w-7xl mx-auto py-12 px-6 bg-white relative">
-        <h2 class="text-2xl font-bold text-center mb-8 text-[#4aad00]">Experiencias de Nuestros Usuarios</h2>
-        <div class="overflow-x-hidden relative">
-
-
-            <!-- Contenedor de cards -->
-            <div id="sliderExp" class="flex transition-transform duration-700 ease-in-out will-change-transform">
-                <!-- Testimonios -->
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Usuario 1"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">María González</h3>
-                    <p class="text-sm text-gray-700 text-center">Muy profesionales y puntuales. Dejaron mi casa
-                        impecable y aromas muy agradables.</p>
+        <section id="nosotros" class="py-16 bg-white max-w-7xl mx-auto px-6 md:px-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#4aad00]">Nosotros</h2>
+            <div class="space-y-8 text-gray-700">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2 text-[#4aad00]">Misión</h3>
+                    <p>Proporcionar servicios de aseo y limpieza de alta calidad, respetables y confiables enfocados en
+                        construir hogares más seguros y agradables para nuestros clientes. Nuestro compromiso es ofrecer
+                        servicios eficientes de manera personalizada garantizando la satisfacción y tranquilidad en cada
+                        uno de los hogares a los que brindamos nuestros servicios.</p>
                 </div>
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Usuario 2"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">Juan Pérez</h3>
-                    <p class="text-sm text-gray-700 text-center">Servicio confiable y atención personalizada.
-                        Recomendado para oficinas y hogares.</p>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2 text-[#4aad00]">Visión</h3>
+                    <p>Ser la opción número uno en los hogares en servicios de aseo y limpieza, destacándose por nuestra
+                        puntualidad y compromiso. Inspirándonos en mejorar la calidad de vida de nuestros clientes a
+                        través de un trabajo respetuoso, responsable y profesional, consolidándonos como la marca líder
+                        en servicios de aseo y limpieza promoviendo hogares más seguros.</p>
                 </div>
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Usuario 3"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">Laura Martínez</h3>
-                    <p class="text-sm text-gray-700 text-center">Me encanta la limpieza profunda y el cuidado de cada
-                        rincón, hacen un trabajo excelente.</p>
-                </div>
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/men/10.jpg" alt="Usuario 4"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">Carlos Rojas</h3>
-                    <p class="text-sm text-gray-700 text-center">Muy atentos y puntuales, solucionaron todas mis
-                        necesidades de limpieza sin problema.</p>
-                </div>
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/women/24.jpg" alt="Usuario 5"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">Sofía Díaz</h3>
-                    <p class="text-sm text-gray-700 text-center">Excelente servicio y productos, además el precio es muy
-                        competitivo para tanta calidad.</p>
-                </div>
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/men/30.jpg" alt="Usuario 6"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">Andrés Ramírez</h3>
-                    <p class="text-sm text-gray-700 text-center">Muy recomendable, realizan la limpieza puntual y con
-                        gran dedicación en cada visita.</p>
-                </div>
-
-                <!-- Duplicados para loop -->
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Usuario 1"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">María González</h3>
-                    <p class="text-sm text-gray-700 text-center">Muy profesionales y puntuales. Dejaron mi casa
-                        impecable y aromas muy agradables.</p>
-                </div>
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Usuario 2"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">Juan Pérez</h3>
-                    <p class="text-sm text-gray-700 text-center">Servicio confiable y atención personalizada.
-                        Recomendado para oficinas y hogares.</p>
-                </div>
-                <div class="flex-shrink-0 w-60 bg-white rounded-lg shadow-md p-4 mx-2">
-                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Usuario 3"
-                        class="rounded-full w-16 h-16 mx-auto mb-3">
-                    <h3 class="text-lg font-semibold text-center mb-1">Laura Martínez</h3>
-                    <p class="text-sm text-gray-700 text-center">Me encanta la limpieza profunda y el cuidado de cada
-                        rincón, hacen un trabajo excelente.</p>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2 text-[#4aad00]">Nuestra esencia</h3>
+                    <p>En Master Clean armonizamos tu hogar en un espacio seguro, sano y acogedor para tu familia,
+                        ofreciendo servicios con altos estándares de calidad y eficiencia con personal altamente
+                        calificado en técnicas innovadoras y seguras para la limpieza de tu hogar. Nuestro compromiso es
+                        garantizar la satisfacción de cada uno de nuestros clientes a través de resultados impecables que
+                        cumplan totalmente tus necesidades brindando una atención personalizada garantizando satisfacción
+                        y tranquilidad en tu hogar.</p>
                 </div>
             </div>
+        </section>
 
-            <!-- Flechas fuera del track -->
-            <button id="prevExp"
-                class="absolute left-2 top-1/2 -translate-y-1/2 bg-white border border-[#4aad00] text-[#4aad00] rounded-full p-3 shadow z-40 hover:bg-[#4aad00] hover:text-white transition">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button id="nextExp"
-                class="absolute right-2 top-1/2 -translate-y-1/2 bg-white border border-[#4aad00] text-[#4aad00] rounded-full p-3 shadow z-40 hover:bg-[#4aad00] hover:text-white transition">
-                <i class="fas fa-chevron-right"></i>
-            </button>
+        <section id="experiencias" class="max-w-7xl mx-auto py-12 px-6 bg-white">
+            <h2 class="text-2xl font-bold text-center mb-8 text-[#4aad00]">Experiencias de Nuestros Usuarios</h2>
+            <div class="exp-wrap">
+                <div id="expViewport" class="exp-viewport">
+                    <div id="sliderExp" class="exp-track">
+                        <article class="exp-card">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="María González" loading="lazy">
+                            <h3>María González</h3>
+                            <p>Muy profesionales y puntuales. Dejaron mi casa impecable y aromas muy agradables.</p>
+                        </article>
+                        <article class="exp-card">
+                            <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Juan Pérez" loading="lazy">
+                            <h3>Juan Pérez</h3>
+                            <p>Servicio confiable y atención personalizada. Recomendado para oficinas y hogares.</p>
+                        </article>
+                        <article class="exp-card">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Laura Martínez" loading="lazy">
+                            <h3>Laura Martínez</h3>
+                            <p>Me encanta la limpieza profunda y el cuidado de cada rincón, hacen un trabajo excelente.</p>
+                        </article>
+                        <article class="exp-card">
+                            <img src="https://randomuser.me/api/portraits/men/10.jpg" alt="Carlos Rojas" loading="lazy">
+                            <h3>Carlos Rojas</h3>
+                            <p>Muy atentos y puntuales, solucionaron todas mis necesidades de limpieza sin problema.</p>
+                        </article>
+                        <article class="exp-card">
+                            <img src="https://randomuser.me/api/portraits/women/24.jpg" alt="Sofía Díaz" loading="lazy">
+                            <h3>Sofía Díaz</h3>
+                            <p>Excelente servicio y productos, además el precio es muy competitivo para tanta calidad.</p>
+                        </article>
+                        <article class="exp-card">
+                            <img src="https://randomuser.me/api/portraits/men/30.jpg" alt="Andrés Ramírez" loading="lazy">
+                            <h3>Andrés Ramírez</h3>
+                            <p>Muy recomendable, realizan la limpieza puntual y con gran dedicación en cada visita.</p>
+                        </article>
+                    </div>
+                </div>
+                <button type="button" id="prevExp" class="exp-arrow exp-arrow--prev" aria-label="Anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" id="nextExp" class="exp-arrow exp-arrow--next" aria-label="Siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+    </main>
 
-        </div>
-    </section>
-
-    <script>
-        const sliderExp = document.getElementById('sliderExp');
-        const prevExpBtn = document.getElementById('prevExp');
-        const nextExpBtn = document.getElementById('nextExp');
-
-        const totalCardsExp = sliderExp.children.length;
-        const visibleExp = 5;
-        let currentIndexExp = 0;
-
-        function updateSliderExp() {
-            sliderExp.style.transform = `translateX(${-currentIndexExp * (sliderExp.children[0].offsetWidth + 16)}px)`;
-        }
-
-        prevExpBtn.addEventListener('click', () => {
-            if (currentIndexExp > 0) {
-                currentIndexExp--;
-                updateSliderExp();
-            } else {
-                currentIndexExp = totalCardsExp - visibleExp;
-                updateSliderExp();
-            }
-        });
-
-        nextExpBtn.addEventListener('click', () => {
-            if (currentIndexExp < totalCardsExp - visibleExp) {
-                currentIndexExp++;
-                updateSliderExp();
-            } else {
-                currentIndexExp = 0;
-                updateSliderExp();
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth < 700) {
-                visibleExp = 1;
-            } else {
-                visibleExp = 5;
-            }
-            currentIndexExp = 0;
-            updateSliderExp();
-        });
-
-        updateSliderExp();
-
-
-    </script>
-
-
-
-    <!-- FOOTER -->
-    <footer class="bg-#1e324f py-10 mt-16" id="contacto">
-        <div
-            class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 md:gap-0 px-6">
-            <!-- Izquierda: Nombre y redes -->
-            <div class="mb-6 md:mb-0 flex flex-col items-start">
+    <footer class="site-footer" id="contacto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 px-6">
+            <div class="flex flex-col items-start">
                 <span class="text-white font-bold text-xl mb-3">Master Clean S.A.S</span>
                 <div class="flex gap-6">
-                    <a href="https://www.facebook.com/share/1DAXRDRaqf/" target="_blank"
-                        class="text-white text-3xl social-icon"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/mmastercleansas/" target="_blank"
-                        class="text-white text-3xl social-icon"><i class="fab fa-instagram"></i></a>
-                    <a href="https://x.com/AMastercle33336" target="_blank" class="text-white text-3xl social-icon"><i
-                            class="fab fa-twitter"></i></a>
-                    <a href="https://www.tiktok.com/@mastercleansasmas" target="_blank"
-                        class="text-white text-3xl social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.facebook.com/share/1DAXRDRaqf/" target="_blank" rel="noopener" class="social-icon"
+                        aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/mmastercleansas/" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/AMastercle33336" target="_blank" rel="noopener" class="social-icon"
+                        aria-label="X"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.tiktok.com/@mastercleansasmas" target="_blank" rel="noopener"
+                        class="social-icon" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                     <a href="https://wa.me/573143715414?text=Hola%20quiero%20más%20información" target="_blank"
-                        class="text-white text-3xl social-icon">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-
+                        rel="noopener" class="social-icon" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
-            <div class="mb-6 md:mb-0 flex flex-col items-start">
-                <p class="text-white mb-3">
-                    Contáctanos: <br>
-                    Correo electrónico: mmastercleansas@gmail.com<br>
-                    Teléfono: 3245659365-6015693435<br>
-                    Dirección: CRA 23 d 32 a 19 sur
-                </p>
-            </div>
-            <!-- Derecha: Términos y condiciones -->
-            <div class="mb-6 md:mb-0 flex flex-col items-start">
-                <a href="#terminos"
-                    class="text-white text-base underline underline-offset-2 hover:text-[#4aad00] transition-all"
-                    id="openPopup">Términos y condiciones</a>
-            </div>
+            <p class="text-white text-left">
+                Contáctanos: <br>
+                Correo electrónico: mmastercleansas@gmail.com<br>
+                Teléfono: 3245659365-6015693435<br>
+                Dirección: CRA 23 d 32 a 19 sur
+            </p>
+            <a href="#terminos" data-open="terminosModal" class="footer-link">Términos y condiciones</a>
         </div>
-        <!-- Copyright centro inferior -->
-        <div class="text-center text-gray-400 text-sm mt-8">
-            Copyright © Master Clean S.A.S 2025
-        </div>
+        <div class="text-center text-gray-300 text-sm mt-8">Copyright © Master Clean S.A.S 2025</div>
     </footer>
-    <div class="popup-overlay" id="popup">
-        <div class="popup-content">
-            <div class="popup-header">Términos y Condiciones</div>
-            <div class="popup-body">
-                <p>
-                    1. <strong>Identificación del Responsable</strong><br>
-                    La empresa MasterClean – Servicios de Aseo con domicilio en Bogota, Dirección: CRA 23 d 32 a 19 sur, 
-                    identificada con NIT: 900227389. MATRÍCULA ACTIVA, es responsable del
-                    tratamiento de los datos personales que usted suministre, en calidad de titular de esos datos.
-                </p>
-                <p>
-                    2. <strong>Finalidades del Tratamiento</strong><br>
-                    Los datos personales que recolectamos serán utilizados para las siguientes finalidades:
-                <ul>
-                    <li>Contratar y prestar los servicios de limpieza, aseo, mantenimiento de instalaciones y/o áreas
-                        comunes que usted haya requerido.</li>
-                    <li>Facturación, cobranza y cumplimiento de obligaciones legales, contables y tributarias.</li>
-                    <li>Gestión de clientes, seguimiento de solicitudes, cotizaciones, atención al cliente y servicio
-                        postventa.</li>
-                    <li>Envío de información comercial relacionada con nuestros servicios, novedades y promociones
-                        (cuando usted haya dado su consentimiento, de conformidad con la ley).</li>
-                    <li>Verificación, análisis y control interno de riesgos, calidad del servicio y seguridad operativa.
-                    </li>
-                    <li>Soporte de auditoría, seguridad y cumplimiento normativo.</li>
-                </ul>
-                </p>
-                <p>
-                    3. <strong>Categorías de Datos que Recolectamos</strong><br>
-                    Dependiendo del servicio contratado, podemos recoger:
-                <ul>
-                    <li>Datos de identificación: nombre, apellidos, número de identificación, empresa (si aplica).</li>
-                    <li>Datos de contacto: dirección, correo electrónico, teléfono.</li>
-                    <li>Datos de facturación: NIT/RUC, razón social, dirección, forma de pago.</li>
-                    <li>Datos del servicio: dirección del lugar de prestación, tipo de servicio, frecuencia, personal
-                        asignado, visitas.</li>
-                    <li>Datos de terceros: nombre, contacto.</li>
-                    <li>Datos de seguridad y control: registro de acceso, horarios, incidencias relacionadas con el
-                        servicio.</li>
-                </ul>
-                </p>
-                <p>
-                    4. <strong>Base Legal del Tratamiento</strong><br>
-                    Tratamos sus datos personales con fundamento en:
-                <ul>
-                    <li>El consentimiento que usted nos otorgue para ciertas finalidades.</li>
-                    <li>La ejecución del contrato de prestación de servicios entre usted y MasterClean.</li>
-                    <li>El cumplimiento de obligaciones legales, tributarias, contables y de seguridad.</li>
-                    <li>Los intereses legítimos de MasterClean y de clientes para asegurar la adecuada prestación del
-                        servicio, seguimiento de calidad y gestión operativa.</li>
-                </ul>
-                </p>
-                <p>
-                    5. <strong>Derechos de los Titulares</strong><br>
-                    Como titular de los datos personales, usted tiene los siguientes derechos:
-                <ul>
-                    <li>Derecho a conocer qué datos personales sobre usted están siendo tratados por MasterClean.</li>
-                    <li>Derecho a solicitar la actualización, rectificación o supresión de sus datos personales.</li>
-                    <li>Derecho a solicitar la revocación del consentimiento cuando éste haya sido otorgado para
-                        finalidades específicas.</li>
-                    <li>Derecho a solicitar la portabilidad de sus datos, en los casos que la normativa lo permita.</li>
-                    <li>Derecho a presentar quejas ante la autoridad de protección de datos competente si considera que
-                        sus datos no están siendo tratados conforme a la ley.</li>
-                </ul>
-                Para ejercer estos derechos, puede escribir a: <strong>privacidad@masterclean.com</strong> o llamar al
-                teléfono: (+57) 3245659365-6015693435.
-                </p>
-                <p>
-                    6. <strong>Medidas de Seguridad</strong><br>
-                    MasterClean adopta medidas técnicas, administrativas y organizativas apropiadas para proteger los
-                    datos personales frente a pérdida, acceso no autorizado, divulgación, alteración o destrucción.
-                </p>
-                <p>
-                    7. <strong>Conservación de Datos</strong><br>
-                    Los datos personales serán conservados por el tiempo necesario para cumplir con la finalidad para la
-                    cual se recolectaron.
-                </p>
-                <p>
-                    8. <strong>Transferencia o Compartición de Datos</strong><br>
-                    MasterClean no compartirá sus datos personales con terceros para finalidades diferentes a las
-                    descritas en esta Política, salvo autorización expresa u obligación legal.
-                </p>
-                <p>
-                    9. <strong>Modificaciones a la Política</strong><br>
-                    MasterClean se reserva el derecho de modificar esta Política en cualquier momento.
-                </p>
-                <p>
-                    10. <strong>Contacto</strong><br>
-                    Correo electrónico: <strong>mmastercleansas@gmail.com</strong><br>
-                    Teléfono: 3245659365-6015693435<br>
-                    Dirección: CRA 23 d 32 a 19 sur
-                </p>
+
+    <div id="cartModal" class="overlay overlay--cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle"
+        aria-hidden="true">
+        <div class="overlay-panel max-w-sm p-5 md:p-6">
+            <h2 id="cartTitle" class="font-bold text-lg mb-4 text-[#4aad00] flex items-center">
+                <i class="fas fa-shopping-cart mr-2"></i> Carrito
+            </h2>
+            <ul id="cartList" class="mb-4"></ul>
+            <p id="cartMsg" class="field-error mb-2" role="alert"></p>
+            <div class="flex justify-between items-center font-bold mb-4">
+                <span>Total:</span>
+                <span id="cartTotal" class="text-[#4aad00] text-lg">$0</span>
             </div>
-            <button class="popup-close" id="closePopup">Cerrar</button>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="removeSelected" class="btn btn-danger flex-1">Eliminar</button>
+                <button type="button" id="buySelected" class="btn btn-primary flex-1">Comprar</button>
+                <button type="button" data-close="cartModal" class="btn btn-light flex-1">Cerrar</button>
+            </div>
         </div>
     </div>
 
-    <script>
-        const openPopup = document.getElementById('openPopup');
-        const closePopup = document.getElementById('closePopup');
-        const popup = document.getElementById('popup');
-
-        openPopup.addEventListener('click', () => {
-            popup.classList.add('show');
-        });
-
-        closePopup.addEventListener('click', () => {
-            popup.classList.remove('show');
-        });
-
-        popup.addEventListener('click', (e) => {
-            if (e.target === popup) {
-                popup.classList.remove('show');
-            }
-        });
-    </script>
-
-    <style>
-        .scale-0 {
-            transform: scale(0);
-        }
-
-        .scale-100 {
-            transform: scale(1);
-        }
-
-        .opacity-0 {
-            opacity: 0;
-        }
-
-        .opacity-100 {
-            opacity: 1;
-        }
-    </style>
-
-    <div id="payModal" class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 hidden">
-        <div class="bg-white rounded-2xl shadow-xl flex flex-col md:flex-row w-full max-w-2xl relative mx-2 my-6 border-[4px] border-[#4aad00] overflow-y-auto"
-            style="max-height: 95vh;">
-            <div
-                class="flex flex-col justify-center items-center px-8 py-8 bg-white rounded-t-2xl md:rounded-t-none md:rounded-r-2xl md:py-12 md:px-8 w-full md:w-auto">
-                <img src="https://images.seeklogo.com/logo-png/42/1/pse-logo-png_seeklogo-428096.png" alt="Logo PSE"
-                    class="w-32 md:mb-4 mb-2 rounded shadow" />
-                <p class="text-[#4aad00] font-bold text-center text-base md:text-lg">Pago seguro PSE</p>
+    <div id="modalCondiciones" class="overlay" role="dialog" aria-modal="true" aria-labelledby="condicionesTitle"
+        aria-hidden="true">
+        <div class="overlay-panel max-w-2xl p-6">
+            <button type="button" class="close-x" data-close="modalCondiciones" aria-label="Cerrar">&times;</button>
+            <h2 id="condicionesTitle" class="text-lg font-bold mb-4 pr-8 text-[#4aad00]">CONDICIONES PARA LA SOLICITUD DEL SERVICIO</h2>
+            <ul class="doc-list text-gray-700">
+                <li>Programar 1 día antes a través de nuestra página web <a class="underline text-blue-700"
+                        href="http://www.masterclean.com/">www.masterclean.com</a></li>
+                <li>Alistar los elementos de aseo con los que se prestará el servicio de limpieza</li>
+                <li>El profesional llegará en el rango de horario seleccionado, si por algún motivo la persona no se
+                    encuentra en el domicilio el servicio se reprograma y tendrá un recargo adicional de $7.000 pesos.</li>
+                <li>Si por alguna situación no puedes atender al personal de limpieza, notificar dos horas antes de la
+                    hora programada para el servicio</li>
+                <li>El servicio de limpieza se prestará solo en el lugar o domicilio que indicó</li>
+                <li>Antes de despedir al personal de limpieza verificar si estás conforme con el trabajo realizado</li>
+                <li>Solo se realizarán las actividades mencionadas en el paquete de servicio y limpieza que se contrató</li>
+            </ul>
+            <div class="mt-5 mb-2 text-gray-900">
+                <strong>¿Qué ofrece nuestro servicio y qué lo hace atractivo?</strong><br>
+                SERVICIO:<br>
+                Nuestro servicio cuenta con técnicas de limpieza eficientes y ofrecemos servicios con precios asequibles
+                para la limpieza del hogar, algo que nos destaca es que no manejamos las horas establecidas para los
+                servicios que brindamos.
             </div>
-            <form class="flex-1 p-6 md:p-8 flex flex-col justify-center min-w-[220px]">
-                <h2 class="text-2xl font-bold mb-4 text-[#4aad00] text-center">Agenda tu cita</h2>
+            <div class="mb-3 text-gray-900">
+                <strong>¿Dónde vende su producto y cómo lo distribuye?</strong><br>
+                Nuestro servicio se promociona a través de las plataformas digitales y en nuestra página web en donde
+                podrán encontrar información de los servicios que brindamos y programarlos 1 día hábil de anticipación<br>
+                <strong>Ubicación:</strong> Bogotá
+            </div>
+            <div class="flex justify-end">
+                <button type="button" data-close="modalCondiciones" class="btn btn-primary px-10">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="payModal" class="overlay overlay--pay" role="dialog" aria-modal="true" aria-labelledby="payTitle"
+        aria-hidden="true">
+        <div class="overlay-panel pay-panel max-w-2xl flex flex-col md:flex-row">
+            <button type="button" class="close-x" data-close="payModal" aria-label="Cerrar">&times;</button>
+            <div class="flex flex-row md:flex-col justify-center items-center gap-4 px-6 pt-8 md:py-12 md:px-8">
+                <img src="https://images.seeklogo.com/logo-png/42/1/pse-logo-png_seeklogo-428096.png" alt="Logo PSE"
+                    class="w-24 md:w-32 rounded shadow" />
+                <p class="text-[#4aad00] font-bold text-center">Pago seguro PSE</p>
+            </div>
+            <form id="payForm" class="flex-1 p-6 md:p-8">
+                <h2 id="payTitle" class="text-2xl font-bold mb-1 text-[#4aad00] text-center">Agenda tu cita</h2>
+                <p id="payTotal" class="text-center font-semibold mb-4"></p>
                 <div class="mb-3">
                     <label for="nombres" class="block text-sm font-bold mb-1">Nombres:</label>
-                    <input type="text" id="nombres" class="w-full border rounded px-3 py-2" required>
+                    <input type="text" id="nombres" class="field" autocomplete="given-name" required>
                 </div>
                 <div class="mb-3">
                     <label for="apellidos" class="block text-sm font-bold mb-1">Apellidos:</label>
-                    <input type="text" id="apellidos" class="w-full border rounded px-3 py-2" required>
+                    <input type="text" id="apellidos" class="field" autocomplete="family-name" required>
                 </div>
                 <div class="mb-3">
                     <label for="telefono" class="block text-sm font-bold mb-1">Teléfono:</label>
-                    <input type="tel" id="telefono" class="w-full border rounded px-3 py-2" required>
+                    <input type="tel" id="telefono" class="field" autocomplete="tel" required>
+                    <p id="telefonoError" class="field-error" role="alert"></p>
                 </div>
                 <div class="mb-3">
                     <label for="email" class="block text-sm font-bold mb-1">Email:</label>
-                    <input type="email" id="email" class="w-full border rounded px-3 py-2" required>
+                    <input type="email" id="email" class="field" autocomplete="email" required>
+                    <p id="emailError" class="field-error" role="alert"></p>
                 </div>
                 <div class="mb-3">
                     <label for="direccion" class="block text-sm font-bold mb-1">Dirección:</label>
-                    <input type="text" id="direccion" class="w-full border rounded px-3 py-2" required>
+                    <input type="text" id="direccion" class="field" autocomplete="street-address" required>
                 </div>
-                <div class="mb-3">
-                    <label for="fecha" class="block text-sm font-bold mb-1">Fecha de la cita:</label>
-                    <input type="date" id="fecha" class="w-full border rounded px-3 py-2" required />
-                </div>
-                <div class="mb-3">
-                    <label for="hora" class="block text-sm font-bold mb-1">Hora preferida:</label>
-                    <input type="time" id="hora" class="w-full border rounded px-3 py-2" required />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label for="fecha" class="block text-sm font-bold mb-1">Fecha de la cita:</label>
+                        <input type="date" id="fecha" class="field" required>
+                    </div>
+                    <div>
+                        <label for="hora" class="block text-sm font-bold mb-1">Hora preferida:</label>
+                        <input type="time" id="hora" class="field" required>
+                    </div>
                 </div>
                 <div class="mb-3 flex items-center gap-2">
-                    <input type="checkbox" id="acceptTerms" required class="w-5 h-5" />
-                    <label for="acceptTerms" class="text-sm">Acepto los <a href="#" id="openTerms"
+                    <input type="checkbox" id="acceptTerms" required class="w-5 h-5 accent-[#4aad00]" />
+                    <label for="acceptTerms" class="text-sm">Acepto los <a href="#terminos" data-open="terminosModal"
                             class="underline text-blue-700">términos y condiciones</a></label>
                 </div>
-                <div class="flex gap-4 justify-center mt-6">
-                    <button type="button" id="cancelPay"
-                        class="bg-gray-300 text-gray-700 px-6 py-2 rounded hover:bg-gray-400 w-full md:w-auto">
-                        Cancelar
-                    </button>
-                    <button type="submit" id="confirmPay"
-                        class="bg-[#4aad00] text-white px-6 py-2 rounded hover:bg-[#347200] font-bold w-full md:w-auto">
-                        Pagar
-                    </button>
+                <div class="flex flex-col sm:flex-row gap-3 mt-6">
+                    <button type="button" data-close="payModal" class="btn btn-light flex-1">Cancelar</button>
+                    <button type="submit" class="btn btn-primary flex-1">Pagar</button>
                 </div>
             </form>
-            <button id="closePayModal" class="absolute top-3 right-3 text-2xl text-[#4aad00] hover:text-[#347200] z-10"
-                aria-label="Cerrar">&times;</button>
         </div>
     </div>
 
+    <div id="terminosModal" class="overlay overlay--terms" role="dialog" aria-modal="true"
+        aria-labelledby="terminosTitle" aria-hidden="true">
+        <div class="overlay-panel panel-scroll max-w-3xl">
+            <h2 id="terminosTitle" class="panel-title">Términos y Condiciones</h2>
+            <div class="panel-body terms">
+                <section>
+                    <h3>1. Identificación del Responsable</h3>
+                    <p>La empresa MasterClean – Servicios de Aseo con domicilio en Bogota, Dirección: CRA 23 d 32 a 19
+                        sur, identificada con NIT: 900227389. MATRÍCULA ACTIVA, es responsable del tratamiento de los
+                        datos personales que usted suministre, en calidad de titular de esos datos.</p>
+                </section>
+                <section>
+                    <h3>2. Finalidades del Tratamiento</h3>
+                    <p>Los datos personales que recolectamos serán utilizados para las siguientes finalidades:</p>
+                    <ul>
+                        <li>Contratar y prestar los servicios de limpieza, aseo, mantenimiento de instalaciones y/o
+                            áreas comunes que usted haya requerido.</li>
+                        <li>Facturación, cobranza y cumplimiento de obligaciones legales, contables y tributarias.</li>
+                        <li>Gestión de clientes, seguimiento de solicitudes, cotizaciones, atención al cliente y
+                            servicio postventa.</li>
+                        <li>Envío de información comercial relacionada con nuestros servicios, novedades y promociones
+                            (cuando usted haya dado su consentimiento, de conformidad con la ley).</li>
+                        <li>Verificación, análisis y control interno de riesgos, calidad del servicio y seguridad
+                            operativa.</li>
+                        <li>Soporte de auditoría, seguridad y cumplimiento normativo.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>3. Categorías de Datos que Recolectamos</h3>
+                    <p>Dependiendo del servicio contratado, podemos recoger:</p>
+                    <ul>
+                        <li>Datos de identificación: nombre, apellidos, número de identificación, empresa (si aplica).</li>
+                        <li>Datos de contacto: dirección, correo electrónico, teléfono.</li>
+                        <li>Datos de facturación: NIT/RUC, razón social, dirección, forma de pago.</li>
+                        <li>Datos del servicio: dirección del lugar de prestación, tipo de servicio, frecuencia,
+                            personal asignado, visitas.</li>
+                        <li>Datos de terceros: nombre, contacto.</li>
+                        <li>Datos de seguridad y control: registro de acceso, horarios, incidencias relacionadas con el
+                            servicio.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>4. Base Legal del Tratamiento</h3>
+                    <p>Tratamos sus datos personales con fundamento en:</p>
+                    <ul>
+                        <li>El consentimiento que usted nos otorgue para ciertas finalidades.</li>
+                        <li>La ejecución del contrato de prestación de servicios entre usted y MasterClean.</li>
+                        <li>El cumplimiento de obligaciones legales, tributarias, contables y de seguridad.</li>
+                        <li>Los intereses legítimos de MasterClean y de clientes para asegurar la adecuada prestación
+                            del servicio, seguimiento de calidad y gestión operativa.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>5. Derechos de los Titulares</h3>
+                    <p>Como titular de los datos personales, usted tiene los siguientes derechos:</p>
+                    <ul>
+                        <li>Derecho a conocer qué datos personales sobre usted están siendo tratados por MasterClean.</li>
+                        <li>Derecho a solicitar la actualización, rectificación o supresión de sus datos personales.</li>
+                        <li>Derecho a solicitar la revocación del consentimiento cuando éste haya sido otorgado para
+                            finalidades específicas.</li>
+                        <li>Derecho a solicitar la portabilidad de sus datos, en los casos que la normativa lo permita.</li>
+                        <li>Derecho a presentar quejas ante la autoridad de protección de datos competente si considera
+                            que sus datos no están siendo tratados conforme a la ley.</li>
+                    </ul>
+                    <p>Para ejercer estos derechos, puede escribir a: <strong>privacidad@masterclean.com</strong> o
+                        llamar al teléfono: (+57) 3245659365-6015693435.</p>
+                </section>
+                <section>
+                    <h3>6. Medidas de Seguridad</h3>
+                    <p>MasterClean adopta medidas técnicas, administrativas y organizativas apropiadas para proteger los
+                        datos personales frente a pérdida, acceso no autorizado, divulgación, alteración o destrucción.</p>
+                </section>
+                <section>
+                    <h3>7. Conservación de Datos</h3>
+                    <p>Los datos personales serán conservados por el tiempo necesario para cumplir con la finalidad para
+                        la cual se recolectaron.</p>
+                </section>
+                <section>
+                    <h3>8. Transferencia o Compartición de Datos</h3>
+                    <p>MasterClean no compartirá sus datos personales con terceros para finalidades diferentes a las
+                        descritas en esta Política, salvo autorización expresa u obligación legal.</p>
+                </section>
+                <section>
+                    <h3>9. Modificaciones a la Política</h3>
+                    <p>MasterClean se reserva el derecho de modificar esta Política en cualquier momento.</p>
+                </section>
+                <section>
+                    <h3>10. Contacto</h3>
+                    <p>Correo electrónico: <strong>mmastercleansas@gmail.com</strong><br>
+                        Teléfono: 3245659365-6015693435<br>
+                        Dirección: CRA 23 d 32 a 19 sur</p>
+                </section>
+            </div>
+            <button type="button" data-close="terminosModal" class="btn btn-primary mx-auto my-4">Cerrar</button>
+        </div>
+    </div>
 
-    <script>
-        const payModal = document.getElementById('payModal');
-        const closePayModalBtn = document.getElementById('closePayModal');
-        const cancelPayBtn = document.getElementById('cancelPay');
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        document.getElementById('openPayModal').addEventListener('click', () => {
-            payModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        });
-
-        closePayModalBtn.addEventListener('click', cerrarModal);
-
-        cancelPayBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            cerrarModal();
-            limpiarFormularioPago();
-        });
-
-
-        document.getElementById('confirmPay').addEventListener('click', (e) => {
-            e.preventDefault();
-            cerrarModal();
-            limpiarFormularioPago();
-        });
-    </script>
-
-    <style>
-        .input-error {
-            border-color: #e3342f !important;
-        }
-
-        .text-error {
-            color: #e3342f;
-            font-size: 0.95em;
-            margin-top: 2px;
-        }
-    </style>
-    <script>
-        document.getElementById('confirmPay').addEventListener('click', function (e) {
-            e.preventDefault();
-
-            let valid = true;
-
-            const emailInput = document.getElementById('email');
-            const emailMsg = document.getElementById('emailErrorMsg') || document.createElement('div');
-            emailMsg.className = "text-error";
-            emailMsg.id = "emailErrorMsg";
-            const emailValue = emailInput.value.trim();
-
-            if (!emailValue.includes("@") || !emailValue.endsWith(".com")) {
-                emailMsg.textContent = "el formato del correo ingresado es erroneo por favor verifiquelo";
-                emailInput.classList.add("input-error");
-                emailInput.parentElement.appendChild(emailMsg);
-                valid = false;
-            } else {
-                emailInput.classList.remove("input-error");
-                if (emailMsg.parentElement) emailMsg.parentElement.removeChild(emailMsg);
-            }
-
-            const telInput = document.getElementById('telefono');
-            const telMsg = document.getElementById('telErrorMsg') || document.createElement('div');
-            telMsg.className = "text-error";
-            telMsg.id = "telErrorMsg";
-            const digits = telInput.value.replace(/\D/g, '');
-            if (digits.length > 10 || digits.length < 10) {
-                telMsg.textContent = "el numero de telefono es erroneo por favor verifiquelo";
-                telInput.classList.add("input-error");
-                telInput.parentElement.appendChild(telMsg);
-                valid = false;
-            } else {
-                telInput.classList.remove("input-error");
-                if (telMsg.parentElement) telMsg.parentElement.removeChild(telMsg);
-            }
-
-            if (!valid) return;
-
-            function limpiarFormularioPago() {
-                document.getElementById('nombres').value = '';
-                document.getElementById('apellidos').value = '';
-                document.getElementById('telefono').value = '';
-                document.getElementById('email').value = '';
-                document.getElementById('direccion').value = '';
-                document.getElementById('acceptTerms').checked = false;
-
-                ['emailErrorMsg', 'telErrorMsg'].forEach(function (id) {
-                    let el = document.getElementById(id);
-                    if (el && el.parentElement) el.parentElement.removeChild(el);
-                });
-                ['nombres', 'apellidos', 'telefono', 'email', 'direccion'].forEach(function (id) {
-                    document.getElementById(id).classList.remove('input-error');
-                });
-            }
-        });
-
-        document.getElementById('email').addEventListener('input', function () {
-            const eInput = this;
-            const eMsg = document.getElementById('emailErrorMsg');
-            if (eInput.value.includes('@') && eInput.value.endsWith('.com')) {
-                eInput.classList.remove('input-error');
-                if (eMsg) eMsg.parentElement.removeChild(eMsg);
-            }
-        });
-        document.getElementById('telefono').addEventListener('input', function () {
-            const tInput = this;
-            const tMsg = document.getElementById('telErrorMsg');
-            const digits = tInput.value.replace(/\D/g, '');
-            if (digits.length <= 10) {
-                tInput.classList.remove('input-error');
-                if (tMsg) tMsg.parentElement.removeChild(tMsg);
-            }
-        });
-
-        document.getElementById('openTerms').addEventListener('click', function (e) {
-            e.preventDefault();
-            document.getElementById('popup').classList.add('show');
-            document.body.style.overflow = 'hidden';
-        });
-
-
-        document.addEventListener('DOMContentLoaded', function () {
-            var payModal = document.getElementById('payModal');
-            var closePayBtn = document.getElementById('closePayModal');
-            var cancelPayBtn = document.getElementById('cancelPay');
-            var confirmPayBtn = document.getElementById('confirmPay');
-
-            var payModal = document.getElementById('payModal');
-            if (!payModal) return;
-
-            var closePayModalBtn = payModal.querySelector('#closePayModal');
-            var cancelPayBtn = payModal.querySelector('#cancelPay');
-            var confirmPayBtn = payModal.querySelector('#confirmPay');
-
-            if (closePayModalBtn) {
-                closePayModalBtn.addEventListener('click', function () {
-                    payModal.classList.add('hidden');
-                    document.body.style.overflow = '';
-                    limpiarFormularioPago();
-                });
-            }
-            if (cancelPayBtn) {
-                cancelPayBtn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    payModal.classList.add('hidden');
-                    document.body.style.overflow = '';
-                    limpiarFormularioPago();
-                });
-            }
-            if (confirmPayBtn) {
-                confirmPayBtn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    payModal.classList.add('hidden');
-                    document.body.style.overflow = '';
-                    limpiarFormularioPago();
-                });
-            }
-
-            function cerrarModal() {
-                payModal.classList.add('hidden');
-                document.body.style.overflow = '';
-                limpiarFormularioPago();
-            }
-
-            if (closePayBtn) closePayBtn.onclick = cerrarModal;
-            if (cancelPayBtn) cancelPayBtn.onclick = function (evt) {
-                evt.preventDefault();
-                cerrarModal();
-            }
-
-            if (confirmPayBtn) confirmPayBtn.onclick = function (evt) {
-                evt.preventDefault();
-                alert('¡Redireccionando a PSE!');
-                cerrarModal();
-            }
-        });
-    </script>
-    
 </body>
 
 </html>
