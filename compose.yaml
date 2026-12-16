@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: master-clean-sas
+    ports:
+      - "8080:80"
+    networks:
+      - red
+
+networks:
+  red:
+    driver_opts:
+      com.docker.network.driver.mtu: 1280
