@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construir y levantar el contenedor
+        run: docker compose up -d --build --wait
+      - name: Validar la pagina principal
+        run: |
+          curl -fsS http://localhost:8080/ -o index.html
+          grep -q '<div id="root">' index.html
+          grep -q 'Master Clean' index.html
+      - name: Validar recursos estaticos
+        run: |
+          curl -fsS -o /dev/null http://localhost:8080/logo.svg
+          curl -fsS -o /dev/null http://localhost:8080/pse.png
+          js=$(grep -o '/assets/index-[^"]*\.js' index.html)
+          css=$(grep -o '/assets/index-[^"]*\.css' index.html)
+          curl -fsS -o /dev/null "http://localhost:8080$js"
+          curl -fsS -o /dev/null "http://localhost:8080$css"
+      - name: Mostrar logs
+        if: failure()
+        run: docker compose logs
+      - name: Detener
+        if: always()
+        run: docker compose down
