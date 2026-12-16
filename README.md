@@ -10,9 +10,9 @@
 
 ## Sobre el Proyecto
 
-Sitio web corporativo de **Master Clean S.A.S**, empresa de servicios de aseo y limpieza para hogares ubicada en **Bogotá, Colombia**. La página presenta los planes de servicio, la información de la empresa y las experiencias de sus clientes, y permite agregar planes a un carrito y agendar una cita desde el mismo sitio.
+Sitio web corporativo de una empresa de servicios de aseo y limpieza para hogares. La página presenta los planes de servicio, la información de la empresa y las experiencias de sus clientes, y permite agregar planes a un carrito y agendar una cita desde el mismo sitio.
 
-Es una aplicación de una sola página construida con **React 19** y **Vite**, con estilos en **Tailwind CSS 4**, pruebas automatizadas con **Vitest** y despliegue en **Vercel**. La versión anterior en HTML y JavaScript puro fue migrada a componentes de React manteniendo el mismo diseño y comportamiento.
+Es una aplicación de una sola página construida con **React 19** y **Vite**, con estilos en **Tailwind CSS 4**, pruebas automatizadas con **Vitest** y despliegue en **Vercel**. 
 
 ## Tech Stack
 
@@ -36,13 +36,6 @@ Es una aplicación de una sola página construida con **React 19** y **Vite**, c
 * **Experiencias:** carrusel de testimonios de clientes que se adapta al ancho de la pantalla.
 * **Contacto:** redes sociales (Facebook, Instagram, X, TikTok y WhatsApp) y correo electrónico.
 
-## Planes de Servicio
-
-| Plan | Precio | Alcance |
-| :--- | :--- | :--- |
-| **Paquete Básico** | $90.000 COP | Limpieza general de áreas comunes, pisos, baños y cocina (4 horas de servicio) |
-| **Paquete Plus+** | $150.000 COP | Servicios del paquete básico más limpieza profunda |
-| **Paquete Gold** | $200.000 COP | Limpieza completa, detallada y profunda; incluye todo el paquete Plus+ |
 
 ## Funcionalidades
 
@@ -53,34 +46,6 @@ Es una aplicación de una sola página construida con **React 19** y **Vite**, c
 - ✅ **Diseño adaptable:** menú hamburguesa en móvil, encabezado flotante en escritorio y resaltado de la sección activa al desplazarse.
 - ✅ **Accesibilidad:** cierre de modales con `Esc`, foco visible y respeto por la preferencia de movimiento reducido (`prefers-reduced-motion`).
 
-> [!NOTE]
-> El carrito se mantiene en memoria durante la visita y el pago es una simulación: al confirmar la cita se muestra el mensaje de redirección a PSE, pero no hay una pasarela de pagos ni un backend conectado.
-
-## Estructura del Proyecto
-
-```
-Master-Clean-SAS/
-├── public/                  Logo, favicon e imagen de PSE
-├── src/
-│   ├── components/          Header, Hero, Planes, Nosotros, Experiencias, Footer y modales
-│   ├── context/             Estado global: carrito, pila de modales y notificaciones
-│   ├── data/                Contenido: planes, carrusel, testimonios y contacto
-│   ├── hooks/               useSeccionActiva (resaltado del menú al desplazarse)
-│   ├── utils/               Formato de precios y fechas, validaciones del formulario
-│   ├── test/                Pruebas de la aplicación y de utilidades
-│   ├── App.jsx              Composición de la página y proveedores
-│   ├── main.jsx             Punto de entrada
-│   └── index.css            Tailwind y estilos propios
-├── .github/workflows/ci.yml Pipeline de integración continua
-├── index.html               Plantilla de Vite
-├── vite.config.js           Configuración de Vite, Tailwind y Vitest
-├── eslint.config.js         Reglas de ESLint
-├── Dockerfile               Imagen multi-etapa (Node para compilar, Nginx para servir)
-├── nginx.conf               Configuración del servidor dentro del contenedor
-├── compose.yaml             Servicio para ejecutar con Docker Compose
-├── vercel.json              Configuración del despliegue
-└── PAGINA WEB.docx          Contenido base entregado por la empresa
-```
 
 ## Ejecución Local
 
@@ -123,14 +88,9 @@ Las pruebas cubren el carrusel, el carrito (agregar, seleccionar, eliminar y tot
 
 ## Integración Continua
 
-El workflow `.github/workflows/ci.yml` se ejecuta con cada `push` y `pull request` a la rama `main`:
-
 1. **pruebas:** instala dependencias y ejecuta ESLint, Vitest y el build de producción.
 2. **docker:** construye la imagen, levanta el contenedor, espera a que esté saludable y valida que respondan la página principal, el logo, la imagen de PSE y los archivos JS y CSS generados.
 
-## Despliegue
-
-El proyecto se publica en **Vercel** con el preset de Vite (`npm run build`, salida en `dist/`). Cada `push` a la rama `main` genera un nuevo despliegue automáticamente.
 
 <p align="center">
 Desarrollado por <a href="https://jhonnatanposada.dev/" target="_blank">Jhonnatan Posada</a>
