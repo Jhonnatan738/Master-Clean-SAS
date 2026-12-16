@@ -93,5 +93,5 @@ Las pruebas cubren el carrusel, el carrito (agregar, seleccionar, eliminar y tot
 
 
 <p align="center">
-Desarrollado por <a href="https://jhonnatanposada.dev/" target="_blank">Jhonnatan Posada</a>
+Desarrollado por <a href="https://www.jhonnatanposada.dev/" target="_blank">Jhonnatan Posada</a>
 </p>
